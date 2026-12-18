@@ -4,6 +4,12 @@ App de comandas para un café almacén vegano de Montevideo (alias «Vrote»). E
 prepara y el encargado ve costo de receta, margen por plato, stock de insumos, compras, almacén, cierre del día y
 métricas. Todos los datos son sintéticos y se guardan en el navegador.
 
+## Dónde está cada cosa
+
+- `src/app`: pantallas (`/salon`, `/cocina`, `/orden/*`, `/encargado/*`).
+- `src/domain`: lógica pura (motor de comandos, cálculos, almacenamiento, semilla).
+- `tests/domain.test.ts`: pruebas del dominio.
+
 ## Cómo correrla
 
 Necesitás Node 22 y npm.
@@ -26,6 +32,22 @@ identidad. Costos y márgenes solo se muestran al perfil Encargado.
 - La semilla solo se carga si la clave `vrote.comandas` no existe. Una copia dañada o desconocida **no** se reemplaza
   sola: se muestra el error y desde *Encargado → Datos* se restaura una copia válida o la semilla (con confirmación).
 - Copias `schemaVersion: 1` se migran a v2 con `revision: 1` y `events`/`commands` vacíos.
+
+## Funciones simuladas
+
+La app no se conecta a nada externo. No hay correos, pagos, WhatsApp, mapas ni IA reales:
+
+- **Cobro**: «Cobrar» solo marca la orden como cobrada en el navegador. No se mueve dinero ni hay pasarela.
+- **Mensajes a clientes o proveedores** (correo, WhatsApp): no existen. Las compras y los avisos quedan solo como registros en pantalla.
+- **Para llevar**: se carga como una orden más; no hay mapas ni envíos.
+- **Perfiles**: acceso local sin contraseña (ver arriba).
+- **Hora de prueba**: el reloj puede desplazarse para probar cierres; no cambia la hora del dispositivo.
+
+## Reiniciar los datos de ejemplo
+
+Hay datos precargados (ver «Datos sintéticos»). Para reiniciar: *Encargado → Datos → Volver a los datos de ejemplo*, o borrar
+en el navegador las claves `vrote.comandas`, `vrote.comandas.perfil` y `vrote.comandas.reloj` (herramientas de desarrollo →
+Aplicación → Almacenamiento local) y recargar.
 
 ## Cómo cambiar la clave del panel
 
