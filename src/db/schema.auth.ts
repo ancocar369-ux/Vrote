@@ -21,7 +21,7 @@ export const users = sqliteTable(
     updatedAt: timestamp().notNull(),
   },
   // Case-insensitive uniqueness without COLLATE NOCASE, which a Drizzle schema cannot express. `users_email_key`: the
-  // address without the dots of its local part (`jo.hn@x.com` → `john@x.com`), which the live sign-up refuses a second
+  // address without the dots of its local part, which the live sign-up refuses a second
   // account for in one indexed read (src/lib/login-guard.ts, EMAIL_KEY). Not unique: the preview skips that rule.
   // `users_email` (dbindex 2026-12-02): better-auth finds a user by `email = ?` (stored lower-case), which neither
   // expression index serves: without it every sign-in and sign-up read all of `users`.
