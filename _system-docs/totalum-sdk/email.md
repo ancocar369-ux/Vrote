@@ -10,7 +10,7 @@ or an array, at most 50 recipients in all. HTML is sent exactly as given. `attac
 Sender address: `p-<projectId>@mail.totalum-project.com`, shown with `from.name` (always pass the app's name). When the
 project's main address is on `webapp-project.com` (Professional and Enterprise), mail goes out from
 `p-<projectId>@mail.webapp-project.com` instead — automatic, nothing to change in code. A sender on the owner's own
-domain (`noreply@theirbrand.com`) is not supported yet: say so if asked, never install another mail provider for it.
+domain is not supported yet: say so if asked, never install another mail provider for it.
 
 <!-- totalum-sdk:signatures email -->
 | Call | Returns |
